@@ -2,6 +2,9 @@ package main
 
 func main() {
 	cards := newDeck()
+	handSize := 5
+	hand, remainingDeck := deal(cards, handSize)
 
-	cards.print()
+	hand.print()
+	remainingDeck.print()
 }
