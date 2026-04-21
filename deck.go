@@ -5,6 +5,7 @@ import (
 	"math/rand"
 	"os"
 	"strings"
+	"time"
 )
 
 type deck []string
@@ -54,8 +55,11 @@ func newDeckFromFile(fileName string) deck {
 }
 
 func (d deck) shuffle() {
+	source := rand.NewSource(time.Now().UnixNano())
+	r := rand.New(source)
+
 	for i := range d {
-		nP := rand.Intn(len(d) - 1)
+		nP := r.Intn(len(d) - 1)
 		d[i], d[nP] = d[nP], d[i]
 	}
 }
