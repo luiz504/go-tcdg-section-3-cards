@@ -1,6 +1,7 @@
 package main
 
 import (
+	"os"
 	"strings"
 	"testing"
 )
@@ -47,4 +48,19 @@ func TestNewDeck(t *testing.T) {
 		}
 	}
 
+}
+
+func TestSaveToDeckAndNewDeckFromFile(t *testing.T) {
+	fileName := "_deck-testing"
+	os.Remove(fileName)
+
+	deck := newDeck()
+	deck.saveToFile(fileName)
+
+	loadedDeck := newDeckFromFile(fileName)
+	if len(deck) != len(loadedDeck) {
+		t.Errorf("Expected %d cards, got %d", len(deck), len(loadedDeck))
+	}
+
+	os.Remove(fileName)
 }
